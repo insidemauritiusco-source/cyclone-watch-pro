@@ -6,7 +6,7 @@ const f={schema:1,issuer:'Meteo-France RSMC La Reunion',source:'https://wwmiws.w
 const m={status:'ok',source:'https://view.eumetsat.int/geoserver/wms',crs:'EPSG:4326',bounds:[43,83,-29,-4],frames:[2,3].reverse().map((h,i)=>({captured_at:iso(now-h*3600000),sha256:(i?'b':'a').repeat(64),raw:'tracker-media/'+(i?'b':'a').repeat(64)+'-raw.jpg'}))};
 for(const size of [{width:1366,height:650},{width:390,height:620},{width:360,height:800},{width:800,height:360},{width:320,height:568},{width:768,height:1024},{width:1920,height:1080},{width:3840,height:2160}]){const mobile=size.width<=850,ctx=await browser.newContext({viewport:size,isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
 let primaryData=data,regionalData={status:'unavailable'};await p.route('**/data.json?*',r=>r.fulfill({json:primaryData}));await p.route('**/regional-observations.json?*',r=>r.fulfill({json:regionalData}));await p.route('**/official-forecast.json?*',r=>r.fulfill({json:f}));await p.route('**/tracker-media/manifest.json?*',r=>r.fulfill({json:m}));await p.route('**/tracker-media/*-raw.jpg',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1140"><rect width="1800" height="1140" fill="navy"/></svg>'}));
-await p.goto('http://127.0.0.1:'+server.address().port+'/tracker.html');await p.waitForFunction(()=>!!document.getElementById('trackerMovementArrow')&&!!document.getElementById('sat').getAttribute('href'));
+await p.goto('http://127.0.0.1:'+server.address().port+'/tracker.html');await p.waitForFunction(()=>!!document.getElementById('trackerMovementArrow')&&!!document.getElementById('sat').getAttribute('href'));assert.match(await p.locator('#satelliteAge').textContent(),/Frame age: 2h/);assert.match(await p.locator('#sourceDiagnostics').textContent(),/MMS storm: verified observation/);
 assert.equal(await p.locator('#trackerMovementArrow').getAttribute('data-bearing'),'202.5');assert.equal(await p.locator('#wind').textContent(),'—');
 assert.equal(await p.locator('#stormPanel').isVisible(),!mobile);assert.equal(await p.locator('#zoomOut').isDisabled(),true);assert.ok((await p.locator('#seek').getAttribute('aria-valuetext')).includes('MUT'));
 const visible=()=>p.evaluate(()=>{const f=document.querySelector('footer').getBoundingClientRect(),b=document.getElementById('play').getBoundingClientRect();return f.bottom<=innerHeight+1&&b.bottom<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1});assert.ok(await visible());
@@ -86,5 +86,27 @@ assert.equal(await p.locator('#pressure').textContent(),'—');assert.equal(awai
 console.log('PASS V32.3 regional panel, source attribution, centre/follow, stale rejection at '+size.width+'x'+size.height);
 }
 assert.deepEqual(errors,[]);console.log('PASS V30 studio and prior tracker features at '+size.width+'x'+size.height);await ctx.close();}
+// Cross-origin iframe harness mirrors the public wrapper's allowfullscreen and responsive embedding.
+const embed=await browser.newContext({viewport:{width:1366,height:768},serviceWorkers:'block'}),ep=await embed.newPage(),embedErrors=[];
+ep.on('pageerror',e=>embedErrors.push(e.message));
+const child='http://127.0.0.1:'+server.address().port+'/tracker.html?v=32.5';
+await ep.route('https://embed.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}iframe{width:100%;height:calc(100vh - 114px);border:0}</style><iframe allow="fullscreen" allowfullscreen src="'+child+'"></iframe>'}));
+let fail=false;
+await ep.route('**/data.json?*',r=>fail?r.fulfill({status:503,body:'Unavailable'}):r.fulfill({json:data}));
+await ep.route('**/official-forecast.json?*',r=>r.fulfill({json:f}));
+await ep.route('**/regional-observations.json?*',r=>r.fulfill({status:200,contentType:'application/json',body:'invalid'}));
+await ep.route('**/tracker-media/manifest.json?*',r=>r.fulfill({json:m}));
+await ep.route('**/tracker-media/*-raw.jpg',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1140"><rect width="1800" height="1140" fill="navy"/></svg>'}));
+await ep.goto('https://embed.test/');const ef=ep.frameLocator('iframe');
+await ef.locator('#trackerMovementArrow').waitFor({state:'attached'});
+assert.match(await ef.locator('#monitorSummary').textContent(),/Embedded tracker/);
+assert.match(await ef.locator('#sourceDiagnostics').textContent(),/WMO: invalid JSON/);
+fail=true;await ef.locator('#refresh').click();await ef.locator('#storm').filter({hasText:'Storm feed unavailable'}).waitFor();
+assert.match(await ef.locator('#sourceDiagnostics').textContent(),/MMS storm: HTTP 503/);
+assert.equal(await ef.locator('#pressure').textContent(),'—');assert.equal(await ef.locator('#quickFollow').isDisabled(),true);
+fail=false;await ef.locator('#refresh').click();await ef.locator('#trackerMovementArrow').waitFor({state:'attached'});
+assert.match(await ef.locator('#sourceDiagnostics').textContent(),/MMS storm: verified observation/);
+assert.deepEqual(embedErrors,[]);await embed.close();
+console.log('PASS V32.5 cross-origin iframe, failure diagnostics, fail-closed and recovery');
 console.log('PASS tracker desktop/mobile viewport, playback bar, panel, map drag/zoom, forecast and grid controls, reported arrow');
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exit(1)});
