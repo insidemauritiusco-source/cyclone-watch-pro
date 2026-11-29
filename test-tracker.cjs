@@ -74,3 +74,15 @@ assert.equal(regionalMovement({...regionalPoint,speed_kt:10,direction:'North'}),
 assert.equal(regionalMovement({...cyclone,direction:'unknown'}),null);
 assert.equal(select(partial,f,n),null);
 console.log('PASS unified observation selection, verified movement and independent forecast gate');
+
+const {observationAge}=require('./tracker.js');
+assert.deepEqual(observationAge(null,n),{text:'Unavailable',state:'unknown'});
+assert.deepEqual(observationAge({kind:'primary',point:{observed:'24 November 2026 10 AM'}},n),{text:'Unavailable',state:'unknown'});
+assert.deepEqual(observationAge({kind:'primary',point:{observed:'2026-11-24T16:00:00+04:00'}},n),{text:'<1m ago',state:'dated'});
+const ageFixture={kind:'regional',point:{observed_at:'2026-11-24T04:05:00Z',issued_at:t}};
+assert.deepEqual(observationAge(ageFixture,n),{text:'7h 55m ago',state:'delayed'});
+assert.deepEqual(observationAge(ageFixture,n+60000),{text:'7h 56m ago',state:'delayed'});
+assert.equal(observationAge({kind:'regional',point:{observed_at:'2026-11-24T12:01:00Z'}},n).state,'unknown');
+assert.equal(observationAge({kind:'regional',point:{issued_at:t}},n).state,'unknown');
+assert.equal(observationAge({kind:'regional',point:{observed_at:'2026-11-24T04:05:00'}},n).state,'unknown');
+console.log('PASS observation age from explicit timezone, not issue or retrieval timestamp');
