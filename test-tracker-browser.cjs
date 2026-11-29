@@ -89,7 +89,15 @@ assert.deepEqual(errors,[]);console.log('PASS V30 studio and prior tracker featu
 // Cross-origin iframe harness mirrors the public wrapper's allowfullscreen and responsive embedding.
 const embed=await browser.newContext({viewport:{width:1366,height:768},serviceWorkers:'block'}),ep=await embed.newPage(),embedErrors=[];
 ep.on('pageerror',e=>embedErrors.push(e.message));
-const child='http://127.0.0.1:'+server.address().port+'/tracker.html?v=32.5';
+// Both fixture origins use HTTPS, as in production. Do not mix a public HTTPS
+// parent with a loopback HTTP child (Chrome may block local-network navigation).
+const child='https://tracker.test/tracker.html?v=32.5';
+await ep.route('https://tracker.test/**',async r=>{
+ const file=path.resolve(root,'.'+new URL(r.request().url()).pathname);
+ if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.fulfill({status:404,body:'Fixture asset unavailable'});
+ const type=({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream';
+ return r.fulfill({path:file,contentType:type});
+});
 await ep.route('https://embed.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}iframe{width:100%;height:calc(100vh - 114px);border:0}</style><iframe allow="fullscreen" allowfullscreen src="'+child+'"></iframe>'}));
 let fail=false;
 await ep.route('**/data.json?*',r=>fail?r.fulfill({status:503,body:'Unavailable'}):r.fulfill({json:data}));
@@ -98,6 +106,9 @@ await ep.route('**/regional-observations.json?*',r=>r.fulfill({status:200,conten
 await ep.route('**/tracker-media/manifest.json?*',r=>r.fulfill({json:m}));
 await ep.route('**/tracker-media/*-raw.jpg',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1140"><rect width="1800" height="1140" fill="navy"/></svg>'}));
 await ep.goto('https://embed.test/');const ef=ep.frameLocator('iframe');
+await ef.locator('html[data-tracker-runtime="30"]').waitFor({state:'attached'});
+assert.equal(await ef.locator('html').evaluate(()=>location.origin),'https://tracker.test');
+assert.equal(await ep.evaluate(()=>location.origin),'https://embed.test');
 await ef.locator('#trackerMovementArrow').waitFor({state:'attached'});
 assert.match(await ef.locator('#monitorSummary').textContent(),/Embedded tracker/);
 assert.match(await ef.locator('#sourceDiagnostics').textContent(),/WMO: invalid JSON/);
