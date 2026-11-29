@@ -317,3 +317,18 @@ body.v32Dashboard.v29Quiet #globalLiveMap{display:none}
 #monitorDetails summary{cursor:pointer;font-weight:650}
 #monitorSummary{overflow-wrap:anywhere}
 @media(max-width:850px){#satelliteAge{font-size:9px}}
+
+/* V32.7: portrait phones, including desktop-site mode with wider CSS viewports.
+   Use a full-width map and independent lower detail panel, never a tiny side column. */
+@media (max-width:1200px) and (orientation:portrait){
+ body main,body.v27Monitor main,body.v28TV main,body.v32Dashboard main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,48%);gap:0;padding:0}
+ body.panel-closed main,body.v32Dashboard.panel-closed main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ body main .map,body.v32Dashboard main .map,body.v29TV[data-tv-profile=hd] .map,body.v29TV[data-tv-profile=uhd] .map{width:100%;height:100%;min-height:0;margin:0;border-radius:0}
+ body main #map,body.v32Dashboard #map,body.v29TV[data-tv-profile=hd] #map,body.v29TV[data-tv-profile=uhd] #map{width:100%;height:100%;inset:0;transform:none;max-height:none}
+ body #stormPanel,body.v27Monitor #stormPanel,body.v28TV #stormPanel,body.v32Dashboard #stormPanel{position:relative;inset:auto;width:100%;height:100%;min-height:0;max-height:none;overflow:auto;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:8px 10px}
+ body #stormPanel .panelhead{position:sticky;top:-8px;background:#0b1a2b;z-index:2;padding:4px 0}
+ body #stormPanel #storm{font-size:clamp(19px,2.3vw,27px)}
+ body #stormPanel .metrics b{font-size:clamp(16px,2.1vw,23px)}
+ body #stormPanel #coords{font-size:clamp(14px,1.9vw,21px)}
+ body #stormPanel small,body #stormPanel #sourceStatus{font-size:clamp(11px,1.3vw,15px);line-height:1.35}
+}

@@ -146,16 +146,31 @@ jobs:
             mkdir -p _site/video
             cp -r _approved/. _site/video/
           fi
+      - name: Restore previous verified satellite checkpoint
+        uses: actions/cache/restore@v4
+        with:
+          path: _site/tracker-media
+          key: cyclone-tracker-v327-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cyclone-tracker-v327-
       - name: Stage independent satellite tracker
         run: |
           cp tracker.html tracker.css tracker.js regional-observations.json _site/
           mkdir -p _site/tracker-media
           if python -m pip install --quiet Pillow; then
-            timeout 150s python tracker_media.py _site/tracker-media || true
-          fi
-          if ! test -s _site/tracker-media/manifest.json; then
+            python test-tracker-media-recovery.py
+            timeout 150s python -u tracker_media.py _site/tracker-media || true
+            python -u tracker_media.py _site/tracker-media --recover
+          else
+            rm -rf _site/tracker-media
+            mkdir -p _site/tracker-media
             printf '{"status":"unavailable","frames":[]}' > _site/tracker-media/manifest.json
           fi
+      - name: Save validated satellite checkpoint
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: _site/tracker-media
+          key: cyclone-tracker-v327-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Bundle consistent dashboard shell
         run: python build_dashboard.py _site
       - name: Test mobile and desktop dashboard startup on repair commits
