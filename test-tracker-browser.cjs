@@ -68,7 +68,7 @@ assert.match(await p.locator('#obs').textContent(),/Observed:.*MUT.*issued:/);as
 assert.match(await p.locator('#sourceStatus').textContent(),/empty storm bulletin/);assert.equal(await p.locator('#warning').textContent(),'No warning reported');
 assert.match(await p.locator('#muDistance').textContent(),/km/);assert.equal(await p.locator('#wind').textContent(),'—');assert.equal(await p.locator('#speed').textContent(),'—');assert.equal(await p.locator('.forecastLabel').count(),0);assert.equal(await p.locator('.regionalFallbackMarker').count(),1);
 await p.locator('#centerStorm').click();const centred=await p.locator('#map').evaluate(e=>{const b=e.viewBox.baseVal;return b.x<=990&&b.x+b.width>=990&&b.y<=410.4&&b.y+b.height>=410.4});assert.ok(centred);
-await p.locator('#quickFollow').click();assert.equal(await p.locator('#quickFollow').getAttribute('aria-pressed'),'true');
+await p.locator('#panelClose').click();await p.locator('#quickFollow').click();assert.equal(await p.locator('#quickFollow').getAttribute('aria-pressed'),'true');await p.locator('#panelToggle').click();
 regionalData={...regionalData,checked_at:iso(now-3600000)};await p.locator('#refresh').click();await p.waitForFunction(()=>document.getElementById('storm').textContent==='MMS storm bulletin empty');
 assert.equal(await p.locator('#pressure').textContent(),'—');assert.equal(await p.locator('#muDistance').textContent(),'—');assert.equal(await p.locator('#quickFollow').isDisabled(),true);assert.equal(await p.locator('.regionalFallbackMarker').count(),0);
 console.log('PASS V32.3 regional panel, source attribution, centre/follow, stale rejection at '+size.width+'x'+size.height);
