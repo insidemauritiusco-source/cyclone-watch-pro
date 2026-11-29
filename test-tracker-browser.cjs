@@ -71,8 +71,9 @@ if(!mobile){
  await p.locator('#tvDashboard').click();await p.waitForFunction(()=>document.body.classList.contains('v32Dashboard'));
  assert.equal(await p.locator('#stormPanel').isVisible(),true);
  assert.ok(await visible());
- const essentialsFit=await p.evaluate(()=>{const panel=document.getElementById('stormPanel'),r=panel.getBoundingClientRect();return ['storm','observationSource','obs','observationAge','pressure','coords','muDistance','wind','direction','speed','warning'].every(id=>{const x=document.getElementById(id).getBoundingClientRect();return x.top>=r.top-1&&x.bottom<=r.bottom+1&&x.left>=r.left-1&&x.right<=r.right+1})});
- assert.ok(essentialsFit,'V32.4 essential observation fields fit without scrolling at '+size.width+'x'+size.height);
+ const layout=await p.evaluate(()=>{const panel=document.getElementById('stormPanel'),r=panel.getBoundingClientRect();return {scrollTop:panel.scrollTop,height:r.height,missing:['storm','observationSource','obs','observationAge','pressure','coords','muDistance','wind','direction','speed','warning'].map(id=>({id,rect:document.getElementById(id).getBoundingClientRect()})).filter(({rect:x})=>x.top<r.top-1||x.bottom>r.bottom+1||x.left<r.left-1||x.right>r.right+1).map(({id,rect:x})=>({id,top:x.top-r.top,bottom:x.bottom-r.top}))}});
+ assert.equal(layout.scrollTop,0,'TV dashboard starts at essential information');
+ assert.deepEqual(layout.missing,[],'V32.4 essential observation fields fit without scrolling at '+size.width+'x'+size.height+' panel height '+layout.height);
  assert.match(await p.locator('#tvObservation').textContent(),/age: 1h/);
  await p.locator('#tvDashboard').click();await p.waitForFunction(()=>!document.body.classList.contains('v32Dashboard'));
  if(!await p.locator('#stormPanel').isVisible())await p.locator('#panelToggle').click();

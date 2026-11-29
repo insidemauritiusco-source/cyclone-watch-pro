@@ -294,3 +294,18 @@ body.v32Dashboard.v29Quiet #globalLiveMap{display:none}
  #essentialPanel #coords{font-size:15px}
  #essentialPanel .ageRow{font-size:11px}
 }
+
+/* V32.4 review repair: avoid retained detail-panel scroll and reduce redundant vertical space on short TV displays. */
+@media(min-width:851px) and (max-height:760px){
+ body.v32Dashboard #essentialPanel .panelhead{font-size:11px;line-height:1.2}
+ body.v32Dashboard #essentialPanel #observationSource{display:inline}
+ body.v32Dashboard #essentialPanel #observationLink{font-size:10px}
+ body.v32Dashboard #essentialPanel #obs{display:block;line-height:1.2}
+ body.v32Dashboard #essentialPanel .metrics{margin:5px 0 3px;gap:4px}
+ body.v32Dashboard #essentialPanel .metrics div{padding:4px 6px;font-size:11px}
+ body.v32Dashboard #essentialPanel .metrics b{font-size:16px;margin-top:2px}
+ body.v32Dashboard #essentialPanel #coords{font-size:14px}
+ body.v32Dashboard #essentialPanel .panel p{font-size:12px;line-height:1.2;margin:2px 0}
+ body.v32Dashboard #essentialPanel .panel a{font-size:11px}
+ body.v32Dashboard #essentialPanel .ageRow{margin-top:3px;font-size:11px}
+}
