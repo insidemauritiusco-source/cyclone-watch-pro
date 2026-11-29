@@ -23,6 +23,7 @@ jobs:
           python3 test-v31-1.py
           python3 test-v31-2-parser.py
           python3 test-v31-3-mms-status.py
+          python3 test-regional-observations.py
           node --check official-forecast.js
           node test-official-forecast.cjs
           node --check premium-player.js
