@@ -59,3 +59,18 @@ for(const bad of [{lat:99},{pressure:1},{issuer:'unknown'},{classification:'TROP
 assert.equal(regionalFallback(partial,{...regionalFeed,observations:[{...regionalPoint,issuer:'Meteo-France RSMC via WMO',classification:'TROPICAL CYCLONE',system_number:4}]},n).length,1);
 assert.equal(select(partial,f,n),null);
 console.log('PASS regional observation fallback, source priority, classification and expiry');
+
+const {activeObservation,regionalMovement}=require('./tracker.js');
+assert.equal(activeObservation(d,regionalFeed,'',n).kind,'primary');
+assert.equal(activeObservation(partial,regionalFeed,'',n).point.pressure,1010);
+assert.equal(activeObservation(partial,regionalFeed,'',n).name,'TROPICAL LOW');
+assert.equal(activeObservation(partial,regionalFeed,'',n+2700001),null);
+assert.equal(activeObservation({...partial,storm_status:'explicit_none'},regionalFeed,'',n),null);
+const cyclone={...regionalPoint,issuer:'Meteo-France RSMC via WMO',classification:'TROPICAL CYCLONE',system_number:4,speed_kt:10,direction:'South Southwest'};
+const multi={...regionalFeed,observations:[regionalPoint,cyclone]};
+assert.equal(activeObservation(partial,multi,'Meteo-France RSMC via WMO|4',n).point,cyclone);
+assert.deepEqual(regionalMovement(cyclone),{direction:'South Southwest',speed:18.5});
+assert.equal(regionalMovement({...regionalPoint,speed_kt:10,direction:'North'}),null);
+assert.equal(regionalMovement({...cyclone,direction:'unknown'}),null);
+assert.equal(select(partial,f,n),null);
+console.log('PASS unified observation selection, verified movement and independent forecast gate');
