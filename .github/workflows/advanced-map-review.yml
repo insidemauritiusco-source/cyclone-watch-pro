@@ -28,6 +28,10 @@ jobs:
           node test-official-forecast.cjs
           node --check premium-player.js
           node test-premium-player.cjs
+      - name: Verify interrupted satellite downloads and checkpoint recovery
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 test-tracker-media-recovery.py
       - name: Stage tracker locally (no publishing)
         run: |
           mkdir -p _site

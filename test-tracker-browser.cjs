@@ -91,7 +91,7 @@ const embed=await browser.newContext({viewport:{width:1366,height:768},serviceWo
 ep.on('pageerror',e=>embedErrors.push(e.message));
 // Both fixture origins use HTTPS, as in production. Do not mix a public HTTPS
 // parent with a loopback HTTP child (Chrome may block local-network navigation).
-const child='https://tracker.test/tracker.html?v=32.6';
+const child='https://tracker.test/tracker.html?v=32.7';
 await ep.route('https://tracker.test/**',async r=>{
  const file=path.resolve(root,'.'+new URL(r.request().url()).pathname);
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.fulfill({status:404,body:'Fixture asset unavailable'});
@@ -121,7 +121,7 @@ assert.deepEqual(embedErrors,[]);await embed.close();
 console.log('PASS V32.5 cross-origin iframe, failure diagnostics, fail-closed and recovery');
 // Deliberately slow or failing captures. The last committed raster and its
 // timestamp must remain paired while a new capture is loading or fails.
-for(const size of [{width:1366,height:650},{width:390,height:620}]){
+for(const size of [{width:1366,height:650},{width:390,height:620},{width:980,height:1800}]){
  const ctx=await browser.newContext({viewport:size,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  let failOlder=true,releaseOlder,olderRequests=0;
@@ -137,6 +137,15 @@ for(const size of [{width:1366,height:650},{width:390,height:620}]){
  await p.waitForFunction(()=>document.getElementById('sat').dataset.capture);
  const snap=()=>p.evaluate(()=>({href:document.getElementById('sat').getAttribute('href'),capture:document.getElementById('sat').dataset.capture,time:document.getElementById('frameTime').textContent,age:document.getElementById('satelliteAge').textContent,seek:document.getElementById('seek').value}));
  const first=await snap();assert.equal(first.capture,m.frames[1].captured_at);assert.equal(first.seek,'1');
+ if(size.width===980){
+  const map=await p.locator('.map').boundingBox(),panel=await p.locator('#stormPanel').boundingBox();
+  assert.ok(map.width>=size.width*.95&&panel.width>=size.width*.95,'Portrait desktop-site map and panel use full width');
+  assert.ok(panel.y>=map.y+map.height-2,'Portrait panel sits below map');
+  assert.ok((await p.locator('footer').boundingBox()).y+(await p.locator('footer').boundingBox()).height<=size.height+1);
+  await p.locator('#panelClose').click();assert.equal(await p.locator('#stormPanel').isVisible(),false);
+  await p.locator('#panelToggle').click();assert.equal(await p.locator('#stormPanel').isVisible(),true);
+  console.log('PASS V32.7 desktop-site portrait layout at 980x1800');
+ }
  const seekOlder=()=>p.locator('#seek').evaluate(e=>{e.value=0;e.dispatchEvent(new Event('input'))});
  await seekOlder();await p.waitForFunction(()=>document.getElementById('imageStatus').textContent.includes('showing previous'));
  const during=await snap();assert.equal(during.href,first.href);assert.equal(during.capture,first.capture);assert.equal(during.time,first.time);assert.equal(during.seek,first.seek);assert.match(during.age,/Frame age: 2h/);
