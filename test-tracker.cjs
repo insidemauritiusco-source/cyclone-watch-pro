@@ -101,3 +101,11 @@ assert.deepEqual(satelliteAge('2026-11-24T10:00:00Z',n),{text:'2h 0m ago',state:
 assert.equal(satelliteAge('2026-11-23T10:00:00Z',n).state,'expired');
 assert.equal(satelliteAge(null,n).state,'unknown');
 console.log('PASS V32.5 source diagnostics, transport failure distinction and satellite capture age');
+
+const {displayedEligible}=require('./tracker.js');
+const capture=m.frames[0].captured_at,displayFixture={path:m.frames[0].raw,capture};
+assert.equal(displayedEligible(m.frames,displayFixture,n),true);
+assert.equal(displayedEligible([],displayFixture,n),false);
+assert.equal(displayedEligible(m.frames,{...displayFixture,path:'other'},n),false);
+assert.equal(displayedEligible(m.frames,displayFixture,n+86400000),false);
+console.log('PASS V32.6 displayed frame eligibility and expiry');

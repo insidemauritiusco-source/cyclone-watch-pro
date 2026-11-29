@@ -91,7 +91,7 @@ const embed=await browser.newContext({viewport:{width:1366,height:768},serviceWo
 ep.on('pageerror',e=>embedErrors.push(e.message));
 // Both fixture origins use HTTPS, as in production. Do not mix a public HTTPS
 // parent with a loopback HTTP child (Chrome may block local-network navigation).
-const child='https://tracker.test/tracker.html?v=32.5';
+const child='https://tracker.test/tracker.html?v=32.6';
 await ep.route('https://tracker.test/**',async r=>{
  const file=path.resolve(root,'.'+new URL(r.request().url()).pathname);
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.fulfill({status:404,body:'Fixture asset unavailable'});
@@ -119,5 +119,35 @@ fail=false;await ef.locator('#refresh').click();await ef.locator('#trackerMoveme
 assert.match(await ef.locator('#sourceDiagnostics').textContent(),/MMS storm: verified observation/);
 assert.deepEqual(embedErrors,[]);await embed.close();
 console.log('PASS V32.5 cross-origin iframe, failure diagnostics, fail-closed and recovery');
+// Deliberately slow or failing captures. The last committed raster and its
+// timestamp must remain paired while a new capture is loading or fails.
+for(const size of [{width:1366,height:650},{width:390,height:620}]){
+ const ctx=await browser.newContext({viewport:size,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ let failOlder=true,releaseOlder,olderRequests=0;
+ const blocked=new Promise(resolve=>{releaseOlder=resolve});
+ const image='<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1140"><rect width="1800" height="1140" fill="navy"/></svg>';
+ let manifest=m;
+ await p.route('**/data.json?*',r=>r.fulfill({json:data}));
+ await p.route('**/official-forecast.json?*',r=>r.fulfill({json:f}));
+ await p.route('**/regional-observations.json?*',r=>r.fulfill({json:{status:'unavailable'}}));
+ await p.route('**/tracker-media/manifest.json?*',r=>r.fulfill({json:manifest}));
+ await p.route('**/tracker-media/*-raw.jpg',async r=>{if(r.request().url().endsWith(m.frames[0].raw)){olderRequests++;await blocked;if(failOlder)return r.fulfill({status:503,body:'fixture failure'})}return r.fulfill({contentType:'image/svg+xml',body:image})});
+ await p.goto('http://127.0.0.1:'+server.address().port+'/tracker.html');
+ await p.waitForFunction(()=>document.getElementById('sat').dataset.capture);
+ const snap=()=>p.evaluate(()=>({href:document.getElementById('sat').getAttribute('href'),capture:document.getElementById('sat').dataset.capture,time:document.getElementById('frameTime').textContent,age:document.getElementById('satelliteAge').textContent,seek:document.getElementById('seek').value}));
+ const first=await snap();assert.equal(first.capture,m.frames[1].captured_at);assert.equal(first.seek,'1');
+ const seekOlder=()=>p.locator('#seek').evaluate(e=>{e.value=0;e.dispatchEvent(new Event('input'))});
+ await seekOlder();await p.waitForFunction(()=>document.getElementById('imageStatus').textContent.includes('showing previous'));
+ const during=await snap();assert.equal(during.href,first.href);assert.equal(during.capture,first.capture);assert.equal(during.time,first.time);assert.equal(during.seek,first.seek);assert.match(during.age,/Frame age: 2h/);
+ releaseOlder();await p.waitForFunction(()=>document.getElementById('imageStatus').textContent.includes('Frame unavailable'));
+ const failed=await snap();assert.equal(failed.href,first.href);assert.equal(failed.capture,first.capture);assert.equal(failed.time,first.time);
+ failOlder=false;await seekOlder();await p.waitForFunction(c=>document.getElementById('sat').dataset.capture===c,m.frames[0].captured_at);
+ const recovered=await snap();assert.notEqual(recovered.href,first.href);assert.equal(recovered.seek,'0');assert.match(recovered.age,/Frame age: 3h/);assert.match(recovered.time,/1\/2/);assert.ok(olderRequests>=2);
+ // Invalid manifest must clear even a successfully displayed old raster.
+ manifest={...m,status:'unavailable',frames:[]};await p.locator('#refresh').evaluate(e=>e.click());
+ await p.waitForFunction(()=>!document.getElementById('sat').hasAttribute('href'));assert.equal((await snap()).time,'—');assert.match((await snap()).age,/Unavailable/);
+ assert.deepEqual(errors,[]);await ctx.close();console.log('PASS V32.6 slow/failing frames, paired timestamp, recovery and invalid-manifest clearing at '+size.width+'x'+size.height);
+}
 console.log('PASS tracker desktop/mobile viewport, playback bar, panel, map drag/zoom, forecast and grid controls, reported arrow');
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exit(1)});
