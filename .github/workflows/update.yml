@@ -88,6 +88,10 @@ jobs:
           python test-official-forecast.py
           node --check official-forecast.js && node test-official-forecast.cjs
           python official_forecast.py
+      - name: Retrieve dated regional observations (independent of warnings)
+        run: |
+          python test-regional-observations.py
+          python regional_observations.py
       - name: Retrieve review queue metadata only
         continue-on-error: true
         env:
@@ -144,7 +148,7 @@ jobs:
           fi
       - name: Stage independent satellite tracker
         run: |
-          cp tracker.html tracker.css tracker.js _site/
+          cp tracker.html tracker.css tracker.js regional-observations.json _site/
           mkdir -p _site/tracker-media
           if python -m pip install --quiet Pillow; then
             timeout 150s python tracker_media.py _site/tracker-media || true

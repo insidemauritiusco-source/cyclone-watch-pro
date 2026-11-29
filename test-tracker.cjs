@@ -47,3 +47,15 @@ assert.equal(stormState(d,n),'reported');
 assert.equal(stormLabel(d,n),'B03');
 assert.equal(select(partial,f,n),null);
 console.log('PASS explicit no-system versus empty, stale, unavailable and verified storm states');
+
+const {regionalFallback}=require('./tracker.js');
+const regionalPoint={issuer:'MMS via WMO',source:f.source,classification:'TROPICAL LOW',lat:-13,lon:65,pressure:1010,observed_at:t,issued_at:t,system_number:null};
+const regionalFeed={schema:1,source:f.source,checked_at:t,status:'ok',observations:[regionalPoint]};
+assert.equal(regionalFallback(partial,regionalFeed,n).length,1);
+assert.equal(regionalFallback(d,regionalFeed,n).length,0);
+assert.equal(regionalFallback({...partial,storm_status:'explicit_none'},regionalFeed,n).length,0);
+assert.equal(regionalFallback(partial,regionalFeed,n+2700001).length,0);
+for(const bad of [{lat:99},{pressure:1},{issuer:'unknown'},{classification:'TROPICAL CYCLONE'},{observed_at:'2026-11-23T00:00:00Z'},{observed_at:'2026-11-24T12:04:00Z'},{source:'https://example.com'}])assert.equal(regionalFallback(partial,{...regionalFeed,observations:[{...regionalPoint,...bad}]},n).length,0);
+assert.equal(regionalFallback(partial,{...regionalFeed,observations:[{...regionalPoint,issuer:'Meteo-France RSMC via WMO',classification:'TROPICAL CYCLONE',system_number:4}]},n).length,1);
+assert.equal(select(partial,f,n),null);
+console.log('PASS regional observation fallback, source priority, classification and expiry');
