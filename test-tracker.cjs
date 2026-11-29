@@ -86,3 +86,18 @@ assert.equal(observationAge({kind:'regional',point:{observed_at:'2026-11-24T12:0
 assert.equal(observationAge({kind:'regional',point:{issued_at:t}},n).state,'unknown');
 assert.equal(observationAge({kind:'regional',point:{observed_at:'2026-11-24T04:05:00'}},n).state,'unknown');
 console.log('PASS observation age from explicit timezone, not issue or retrieval timestamp');
+
+const {sourceDiagnostics,satelliteAge}=require('./tracker.js');
+const diag=(data,forecast,region,manifest,transport={},time=n)=>Object.fromEntries(sourceDiagnostics(data,forecast,region,manifest,transport,time).map(x=>[x.label,x.state]));
+assert.equal(diag(partial,f,regionalFeed,m)['MMS storm'],'empty bulletin — not an all-clear');
+assert.equal(diag(partial,f,regionalFeed,m)['MMS warning'],'verified dated warning status');
+assert.equal(diag(partial,f,regionalFeed,m)['MMS / Météo-France via WMO'],'verified dated observation');
+assert.equal(diag(partial,f,regionalFeed,m,{regional:'HTTP 503'})['MMS / Météo-France via WMO'],'HTTP 503');
+assert.equal(diag(partial,{...f,status:'no_verified_forecast'},regionalFeed,m)['Official forecast'],'no verified forecast');
+assert.equal(diag(partial,f,regionalFeed,m,{},n+2700001)['MMS / Météo-France via WMO'],'stale check');
+assert.equal(diag(partial,f,regionalFeed,m,{mms:'invalid JSON'})['MMS warning'],'invalid JSON');
+assert.equal(diag(partial,f,regionalFeed,m,{},n+86400001)['EUMETSAT manifest'],'expired or invalid frames');
+assert.deepEqual(satelliteAge('2026-11-24T10:00:00Z',n),{text:'2h 0m ago',state:'delayed'});
+assert.equal(satelliteAge('2026-11-23T10:00:00Z',n).state,'expired');
+assert.equal(satelliteAge(null,n).state,'unknown');
+console.log('PASS V32.5 source diagnostics, transport failure distinction and satellite capture age');

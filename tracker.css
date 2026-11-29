@@ -309,3 +309,11 @@ body.v32Dashboard.v29Quiet #globalLiveMap{display:none}
  body.v32Dashboard #essentialPanel .panel a{font-size:11px}
  body.v32Dashboard #essentialPanel .ageRow{margin-top:3px;font-size:11px}
 }
+
+/* V32.5 diagnostics stay outside essential grid; image age stays with the displayed raster. */
+#satelliteAge{display:block;font-size:.9em;line-height:1.25;color:#ffdc9d;font-variant-numeric:tabular-nums}
+#satelliteAge[data-age-state=unknown]{color:#b9c9d5}
+#sourceDiagnostics{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.86em;line-height:1.45;margin:6px 0}
+#monitorDetails summary{cursor:pointer;font-weight:650}
+#monitorSummary{overflow-wrap:anywhere}
+@media(max-width:850px){#satelliteAge{font-size:9px}}
