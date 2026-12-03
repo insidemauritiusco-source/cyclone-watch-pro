@@ -1,12 +1,21 @@
 {
-  "checked_at": "2026-12-02T21:24:48.804014+00:00",
-  "source_status": "incomplete",
+  "checked_at": "2026-12-03T21:09:30.995694+00:00",
+  "source_status": "ok",
   "warning_status": "retrieved",
-  "storm_status": "empty_page",
+  "storm_status": "reported",
   "warning_source": "https://metservice.intnet.mu/tropical-cyclone/current-cyclone.php",
   "storm_source": "https://metservice.intnet.mu/current-cyclone.php",
   "warning": "No warning reported",
-  "storm": null,
+  "storm": {
+    "name": "Moderate Tropical Storm BERTRAND",
+    "observed": "3 December 2026 07 PM",
+    "lat": -5.6,
+    "lon": 89.1,
+    "pressure": 997,
+    "speed": 18.0,
+    "direction": "W",
+    "wind": null
+  },
   "history": [
     {
       "name": "Tropical Disturbance (B03)",
@@ -37,9 +46,17 @@
       "speed": 10.0,
       "direction": "South Southwest",
       "wind": null
+    },
+    {
+      "name": "Moderate Tropical Storm BERTRAND",
+      "observed": "3 December 2026 07 PM",
+      "lat": -5.6,
+      "lon": 89.1,
+      "pressure": 997,
+      "speed": 18.0,
+      "direction": "W",
+      "wind": null
     }
   ],
-  "errors": [
-    "current-cyclone.php: Official bulletin body unavailable (title exists, content empty)"
-  ]
+  "errors": []
 }
