@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T19:28:41.100260+00:00",
+  "checked_at": "2026-12-05T02:02:13.084494+00:00",
   "source_status": "ok",
   "warning_status": "retrieved",
   "storm_status": "reported",
@@ -7,13 +7,13 @@
   "storm_source": "https://metservice.intnet.mu/current-cyclone.php",
   "warning": "No warning reported",
   "storm": {
-    "name": "Severe Tropical Storm BERTRAND",
-    "observed": "4 December 2026 04 AM",
-    "lat": -5.7,
-    "lon": 88.4,
-    "pressure": 995,
-    "speed": 15.0,
-    "direction": "W",
+    "name": "Tropical Cyclone BERTRAND",
+    "observed": "5 December 2026 04 AM",
+    "lat": -5.1,
+    "lon": 87.1,
+    "pressure": 978,
+    "speed": 6.0,
+    "direction": "General West",
     "wind": null
   },
   "history": [
@@ -75,6 +75,16 @@
       "pressure": 995,
       "speed": 15.0,
       "direction": "W",
+      "wind": null
+    },
+    {
+      "name": "Tropical Cyclone BERTRAND",
+      "observed": "5 December 2026 04 AM",
+      "lat": -5.1,
+      "lon": 87.1,
+      "pressure": 978,
+      "speed": 6.0,
+      "direction": "General West",
       "wind": null
     }
   ],
