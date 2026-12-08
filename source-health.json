@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-07T16:32:39.730430+00:00",
+  "checked_at": "2026-12-08T05:30:29.097043+00:00",
   "bulletin": "unverified",
   "satellite": "unavailable",
-  "bulletin_checked_at": "2026-12-07T16:26:13.643758+00:00",
-  "satellite_checked_at": "2026-12-07T16:31:26.968069+00:00",
+  "bulletin_checked_at": "2026-12-08T05:24:01.943528+00:00",
+  "satellite_checked_at": "2026-12-08T05:29:16.217011+00:00",
   "last_bulletin_success": "2026-12-05T18:56:06.221183+00:00",
   "last_satellite_success": "2026-12-05T18:56:10.033296+00:00",
   "events": [
