@@ -242,9 +242,25 @@
       "source_status": "ok",
       "id": "169260a5e53d37d9b039c001",
       "checked_at": "2026-12-05T18:56:06.221183+00:00"
+    },
+    {
+      "storm": {
+        "name": "Severe Tropical Storm BERTRAND",
+        "observed": "4 December 2026 04 AM",
+        "lat": -5.7,
+        "lon": 88.4,
+        "pressure": 995,
+        "speed": 15.0,
+        "direction": "W",
+        "wind": null
+      },
+      "warning": "No warning reported",
+      "source_status": "ok",
+      "id": "3ed4c4b22e0ace8607330bcc",
+      "checked_at": "2026-12-09T15:26:28.481117+00:00"
     }
   ],
-  "last_successful_check": "2026-12-05T18:56:06.221183+00:00",
+  "last_successful_check": "2026-12-09T15:26:28.481117+00:00",
   "source": "Mauritius Meteorological Services",
   "storm_url": "https://metservice.intnet.mu/current-cyclone.php",
   "warning_url": "https://metservice.intnet.mu/tropical-cyclone/current-cyclone.php",

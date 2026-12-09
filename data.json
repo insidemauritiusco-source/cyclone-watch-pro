@@ -1,12 +1,21 @@
 {
-  "checked_at": "2026-12-09T02:32:52.068892+00:00",
-  "source_status": "incomplete",
-  "warning_status": "unverified",
-  "storm_status": "unverified",
+  "checked_at": "2026-12-09T15:26:28.481117+00:00",
+  "source_status": "ok",
+  "warning_status": "retrieved",
+  "storm_status": "reported",
   "warning_source": "https://metservice.intnet.mu/tropical-cyclone/current-cyclone.php",
   "storm_source": "https://metservice.intnet.mu/current-cyclone.php",
-  "warning": "Unknown — source unavailable",
-  "storm": null,
+  "warning": "No warning reported",
+  "storm": {
+    "name": "Severe Tropical Storm BERTRAND",
+    "observed": "4 December 2026 04 AM",
+    "lat": -5.7,
+    "lon": 88.4,
+    "pressure": 995,
+    "speed": 15.0,
+    "direction": "W",
+    "wind": null
+  },
   "history": [
     {
       "name": "Tropical Disturbance (B03)",
@@ -97,10 +106,17 @@
       "speed": 8.0,
       "direction": "West",
       "wind": null
+    },
+    {
+      "name": "Severe Tropical Storm BERTRAND",
+      "observed": "4 December 2026 04 AM",
+      "lat": -5.7,
+      "lon": 88.4,
+      "pressure": 995,
+      "speed": 15.0,
+      "direction": "W",
+      "wind": null
     }
   ],
-  "errors": [
-    "tropical-cyclone/current-cyclone.php: <urlopen error timed out>",
-    "current-cyclone.php: <urlopen error timed out>"
-  ]
+  "errors": []
 }
