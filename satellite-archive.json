@@ -2,13 +2,8 @@
   "schema": 1,
   "source": "MMS Meteosat published image links",
   "retention_days": 7,
-  "updated_at": "2026-12-08T17:13:17.965511+00:00",
+  "updated_at": "2026-12-09T02:39:20.012026+00:00",
   "frames": [
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-01_22%3A15%3A13_IR%2010.8%20Meteosat-9%20%202026-12-01%201800.jpg",
-      "captured_at": "2026-12-01T18:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
     {
       "url": "https://metservice.intnet.mu/mmsimages/2026-12-02_15%3A58%3A43_IR%2010.8%20Meteosat-9%20%202026-12-02%200900.jpg",
       "captured_at": "2026-12-02T09:00:00+00:00",
