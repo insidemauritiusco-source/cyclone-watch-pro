@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T11:46:03.076002+00:00",
+  "checked_at": "2026-12-12T04:35:02.690571+00:00",
   "source_status": "ok",
   "warning_status": "retrieved",
   "storm_status": "reported",
@@ -8,12 +8,12 @@
   "warning": "No warning reported",
   "storm": {
     "name": "Intense Tropical Cyclone BERTRAND",
-    "observed": "11 December 2026 10 AM",
-    "lat": -9.2,
-    "lon": 76.1,
-    "pressure": 930,
-    "speed": 13.0,
-    "direction": "West-Southwest",
+    "observed": "12 December 2026 04 AM",
+    "lat": -11.3,
+    "lon": 73.3,
+    "pressure": 940,
+    "speed": 20.0,
+    "direction": "Southwest",
     "wind": null
   },
   "history": [
@@ -145,6 +145,16 @@
       "pressure": 930,
       "speed": 13.0,
       "direction": "West-Southwest",
+      "wind": null
+    },
+    {
+      "name": "Intense Tropical Cyclone BERTRAND",
+      "observed": "12 December 2026 04 AM",
+      "lat": -11.3,
+      "lon": 73.3,
+      "pressure": 940,
+      "speed": 20.0,
+      "direction": "Southwest",
       "wind": null
     }
   ],
