@@ -204,6 +204,18 @@
       "wind": null,
       "id": "4946ebcc4a71e70b35bebbfd",
       "archived_at": "2026-12-15T11:21:13.642207+00:00"
+    },
+    {
+      "name": "Moderate Tropical Storm BERTRAND",
+      "observed": "15 December 2026 04 AM",
+      "lat": -21.6,
+      "lon": 67.7,
+      "pressure": 990,
+      "speed": 10.0,
+      "direction": "South",
+      "wind": null,
+      "id": "3dcb92c2aaa5c29abae206a8",
+      "archived_at": "2026-12-16T05:06:46.674029+00:00"
     }
   ],
   "bulletins": [
@@ -510,9 +522,25 @@
       "source_status": "ok",
       "id": "7f9fb45cd3251b1b0cb5c069",
       "checked_at": "2026-12-15T11:21:13.642207+00:00"
+    },
+    {
+      "storm": {
+        "name": "Moderate Tropical Storm BERTRAND",
+        "observed": "15 December 2026 04 AM",
+        "lat": -21.6,
+        "lon": 67.7,
+        "pressure": 990,
+        "speed": 10.0,
+        "direction": "South",
+        "wind": null
+      },
+      "warning": "No warning reported",
+      "source_status": "ok",
+      "id": "5a9c1665d04965975716cfe7",
+      "checked_at": "2026-12-16T05:06:46.674029+00:00"
     }
   ],
-  "last_successful_check": "2026-12-15T11:21:13.642207+00:00",
+  "last_successful_check": "2026-12-16T05:06:46.674029+00:00",
   "source": "Mauritius Meteorological Services",
   "storm_url": "https://metservice.intnet.mu/current-cyclone.php",
   "warning_url": "https://metservice.intnet.mu/tropical-cyclone/current-cyclone.php",
