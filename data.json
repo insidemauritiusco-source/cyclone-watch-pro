@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-16T23:00:07.266094+00:00",
+  "checked_at": "2026-12-17T03:11:38.477440+00:00",
   "source_status": "incomplete",
-  "warning_status": "retrieved",
-  "storm_status": "empty_page",
+  "warning_status": "unverified",
+  "storm_status": "unverified",
   "warning_source": "https://metservice.intnet.mu/tropical-cyclone/current-cyclone.php",
   "storm_source": "https://metservice.intnet.mu/current-cyclone.php",
-  "warning": "No warning reported",
+  "warning": "Unknown — source unavailable",
   "storm": null,
   "history": [
     {
@@ -210,6 +210,7 @@
     }
   ],
   "errors": [
-    "current-cyclone.php: Official bulletin body unavailable (title exists, content empty)"
+    "tropical-cyclone/current-cyclone.php: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>",
+    "current-cyclone.php: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
   ]
 }

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-16T23:00:25.873929+00:00",
+  "checked_at": "2026-12-17T03:11:58.268537+00:00",
   "bulletin": "unverified",
-  "satellite": "links_retrieved",
-  "bulletin_checked_at": "2026-12-16T23:00:07.266094+00:00",
-  "satellite_checked_at": "2026-12-16T23:00:20.899878+00:00",
+  "satellite": "unavailable",
+  "bulletin_checked_at": "2026-12-17T03:11:38.477440+00:00",
+  "satellite_checked_at": "2026-12-17T03:11:56.254672+00:00",
   "last_bulletin_success": "2026-12-16T05:06:46.674029+00:00",
   "last_satellite_success": "2026-12-16T23:00:20.899878+00:00",
   "events": [
@@ -47,6 +47,11 @@
       "checked_at": "2026-12-16T15:56:24.691133+00:00",
       "bulletin": "unverified",
       "satellite": "links_retrieved"
+    },
+    {
+      "checked_at": "2026-12-17T03:11:58.268537+00:00",
+      "bulletin": "unverified",
+      "satellite": "unavailable"
     }
   ]
 }
