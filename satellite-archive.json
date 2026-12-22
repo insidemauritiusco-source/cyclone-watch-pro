@@ -2,33 +2,8 @@
   "schema": 1,
   "source": "MMS Meteosat published image links",
   "retention_days": 7,
-  "updated_at": "2026-12-22T17:30:33.426621+00:00",
+  "updated_at": "2026-12-22T22:24:14.991096+00:00",
   "frames": [
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-16_00%3A43%3A47_IR%2010.8%20Meteosat-9%20%202026-12-15%201800.jpg",
-      "captured_at": "2026-12-15T18:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-16_00%3A43%3A59_IR%2010.8%20Meteosat-9%20%202026-12-15%201900.jpg",
-      "captured_at": "2026-12-15T19:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-16_00%3A44%3A08_IR%2010.8%20Meteosat-9%20%202026-12-15%202000.jpg",
-      "captured_at": "2026-12-15T20:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-16_04%3A36%3A16_IR%2010.8%20Meteosat-9%20%202026-12-15%202100.jpg",
-      "captured_at": "2026-12-15T21:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-16_04%3A36%3A26_IR%2010.8%20Meteosat-9%20%202026-12-15%202200.jpg",
-      "captured_at": "2026-12-15T22:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
     {
       "url": "https://metservice.intnet.mu/mmsimages/2026-12-16_04%3A36%3A36_IR%2010.8%20Meteosat-9%20%202026-12-15%202300.jpg",
       "captured_at": "2026-12-15T23:00:00+00:00",
@@ -817,6 +792,21 @@
     {
       "url": "https://metservice.intnet.mu/mmsimages/2026-12-22_19%3A04%3A12_IR%2010.8%20Meteosat-9%20%202026-12-22%201500.jpg",
       "captured_at": "2026-12-22T15:00:00+00:00",
+      "product": "ir 10.8 meteosat-9"
+    },
+    {
+      "url": "https://metservice.intnet.mu/mmsimages/2026-12-22_22%3A09%3A08_IR%2010.8%20Meteosat-9%20%202026-12-22%201600.jpg",
+      "captured_at": "2026-12-22T16:00:00+00:00",
+      "product": "ir 10.8 meteosat-9"
+    },
+    {
+      "url": "https://metservice.intnet.mu/mmsimages/2026-12-22_22%3A09%3A18_IR%2010.8%20Meteosat-9%20%202026-12-22%201700.jpg",
+      "captured_at": "2026-12-22T17:00:00+00:00",
+      "product": "ir 10.8 meteosat-9"
+    },
+    {
+      "url": "https://metservice.intnet.mu/mmsimages/2026-12-22_22%3A09%3A29_IR%2010.8%20Meteosat-9%20%202026-12-22%201800.jpg",
+      "captured_at": "2026-12-22T18:00:00+00:00",
       "product": "ir 10.8 meteosat-9"
     }
   ]
