@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T00:41:49.436786+00:00",
+  "checked_at": "2026-12-29T07:44:38.563518+00:00",
   "source_status": "incomplete",
-  "warning_status": "retrieved",
-  "storm_status": "empty_page",
+  "warning_status": "unverified",
+  "storm_status": "unverified",
   "warning_source": "https://metservice.intnet.mu/tropical-cyclone/current-cyclone.php",
   "storm_source": "https://metservice.intnet.mu/current-cyclone.php",
-  "warning": "No warning reported",
+  "warning": "Unknown — source unavailable",
   "storm": null,
   "history": [
     {
@@ -210,6 +210,7 @@
     }
   ],
   "errors": [
-    "current-cyclone.php: Official bulletin body unavailable (title exists, content empty)"
+    "tropical-cyclone/current-cyclone.php: <urlopen error timed out>",
+    "current-cyclone.php: <urlopen error timed out>"
   ]
 }
