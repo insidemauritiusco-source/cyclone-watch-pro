@@ -2,43 +2,8 @@
   "schema": 1,
   "source": "MMS Meteosat published image links",
   "retention_days": 7,
-  "updated_at": "2026-12-30T10:05:14.224856+00:00",
+  "updated_at": "2026-12-30T17:43:51.582580+00:00",
   "frames": [
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_15%3A04%3A23_IR%2010.8%20Meteosat-9%20%202026-12-23%201100.jpg",
-      "captured_at": "2026-12-23T11:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_16%3A26%3A25_IR%2010.8%20Meteosat-9%20%202026-12-23%201200.jpg",
-      "captured_at": "2026-12-23T12:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_19%3A10%3A46_IR%2010.8%20Meteosat-9%20%202026-12-23%201300.jpg",
-      "captured_at": "2026-12-23T13:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_19%3A10%3A53_IR%2010.8%20Meteosat-9%20%202026-12-23%201400.jpg",
-      "captured_at": "2026-12-23T14:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_19%3A10%3A59_IR%2010.8%20Meteosat-9%20%202026-12-23%201500.jpg",
-      "captured_at": "2026-12-23T15:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_21%3A46%3A51_IR%2010.8%20Meteosat-9%20%202026-12-23%201600.jpg",
-      "captured_at": "2026-12-23T16:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
-    {
-      "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_21%3A46%3A59_IR%2010.8%20Meteosat-9%20%202026-12-23%201700.jpg",
-      "captured_at": "2026-12-23T17:00:00+00:00",
-      "product": "ir 10.8 meteosat-9"
-    },
     {
       "url": "https://metservice.intnet.mu/mmsimages/2026-12-23_22%3A42%3A40_IR%2010.8%20Meteosat-9%20%202026-12-23%201800.jpg",
       "captured_at": "2026-12-23T18:00:00+00:00",
